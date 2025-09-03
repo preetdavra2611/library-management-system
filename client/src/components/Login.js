@@ -4,6 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { BookOpen, Eye, EyeOff, Sparkles } from 'lucide-react';
+import API_ENDPOINTS from '../config';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -27,7 +28,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/auth/login', formData);
+      const response = await axios.post(API_ENDPOINTS.LOGIN, formData);
       login(response.data.user, response.data.token);
       toast.success('Login successful!');
       navigate('/dashboard');
