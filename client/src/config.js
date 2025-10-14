@@ -1,5 +1,12 @@
 // API Configuration
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const getDefaultBaseUrl = () => {
+  if (typeof window !== 'undefined' && window.location && window.location.origin) {
+    return window.location.origin;
+  }
+  return 'http://localhost:5000';
+};
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || getDefaultBaseUrl();
 
 export const API_ENDPOINTS = {
   // Authentication
